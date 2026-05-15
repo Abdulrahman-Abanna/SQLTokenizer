@@ -28,7 +28,7 @@ public static class SqlTokenizer
     {
         while (position < sql.Length)
         {
-            char current = sql[position];
+            char current = sql[position]; //7
 
             if (char.IsLetter(current) || current == '_')
             {
@@ -41,6 +41,24 @@ public static class SqlTokenizer
                 var token = ReadNumber(sql);
                 Console.WriteLine(token);
             }
+            //space
+            if (current == ' ')
+            {
+                position++;
+                column++;
+            }
+            // comma
+           if (current == ';')
+             {
+                 var token =ReadComma(sql);
+                 Console.WriteLine(token);
+             }
+             // star
+           if (current == '*')
+             {
+                 var token =ReadStar(sql);
+                 Console.WriteLine(token);
+             }
 
             position++;
         }
@@ -93,6 +111,25 @@ public static class SqlTokenizer
             sql,
             char.IsDigit,
             (text, pos, length) => new SqlToken(SqlTokenKind.Number, text, pos, length)
+        );
+    }
+
+    // ';'
+    private static SqlToken ReadComma(string sql)
+    {
+        return Read(
+            sql,
+            comma => comma == ';',
+            (text, pos, length) => new SqlToken(SqlTokenKind.Comma, text, pos, length)
+        );
+    }
+    // '*'
+    private static SqlToken ReadComma(string sql)
+    {
+        return Read(
+            sql,
+            star => star == '*',
+            (text, pos, length) => new SqlToken(SqlTokenKind.Star, text, pos, length)
         );
     }
 }
